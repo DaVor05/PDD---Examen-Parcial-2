@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abstract Factory - David Hernández</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/Main.css">
+    <link id="theme-stylesheet" rel="stylesheet" href="../CSS/Abstract/minimalista-style.css">
+    <style>
+        .theory-section { margin-bottom: 30px; }
+        .factory-controls { background: #b5b1b163; padding: 20px; border-radius: 10px; border: 1px solid #eee; margin-bottom: 30px; }
+        .form-container { min-height: 300px; padding: 20px; border-radius: 15px; transition: all 0.3s; }
+        .diagram-img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #ddd; margin: 20px 0; }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <a href="Main.html" style="text-decoration: none; color: inherit;">
+            <h1>Patrón Abstract Factory</h1>
+        </a>
+    </header>
+
+    <main class="container">
+        <section class="theory-section">
+            <h2>¿Qué es?</h2>
+            <p>Es un patrón de diseño creacional que permite
+                producir familias de objetos relacionados o dependientes (por ejemplo,
+                botones y menús estilo Windows o Mac) sin especificar sus clases
+                concretas. Funciona como una "fábrica de fábricas", encapsulando la
+                creación de instancias y facilitando el cambio entre variantes de productos.</p>
+            
+            <h3>Diagrama del Patrón</h3>
+            <img src="../IMG/abstract-factory-diagram.jpg" alt="Diagrama Abstract Factory" width="50%" class="diagram-img">
+            <h3>Ejemplo: Fábrica de Muebles (Moderno vs. Victoriano)</h3>
+            <p>El patrón define una Fábrica Abstracta (FurnitureFactory) con métodos para crear productos (Chair y Sofa).
+                A partir de ella surgen Fábricas Concretas, como ModernFurnitureFactory y VictorianFurnitureFactory, que producen sus respectivas variantes (ModernChair/ModernSofa y VictorianChair/VictorianSofa).
+                Así se generan familias de objetos relacionados sin depender de clases específicas, manteniendo consistencia y flexibilidad en el diseño</p>
+        </section>
+
+        <section class="factory-controls text-center">
+            <h5>Selecciona una Familia de Estilos:</h5>
+            <div class="d-flex justify-content-center gap-2 flex-wrap mt-3" id="style-buttons">
+                <button class="btn btn-outline-dark" onclick="changeFamily('neo')">Neobrutalismo</button>
+                <button class="btn btn-outline-primary" onclick="changeFamily('glass')">Glassmorphism</button>
+                <button class="btn btn-outline-info" onclick="changeFamily('dark')">Darktech</button>
+                <button class="btn btn-outline-secondary" onclick="changeFamily('mini')">Minimalista</button>
+            </div>
+        </section>
+
+        <section class="row justify-content-center">
+            <div class="col-md-6">
+                <div id="dynamic-form" class="form-container">
+                    </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="../JS/AbstractFactory.js" type="module"></script>
+</body>
+</html>

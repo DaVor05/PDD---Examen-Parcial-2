@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patrón Factory Method - David Hernández</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/Main.css">
+</head>
+    <style>
+        .theory-section { margin-bottom: 40px; text-align: left; line-height: 1.6; }
+        .diagram-img { max-width: 100%; height: auto; border-radius: 8px; margin: 20px 0; border: 1px solid #ddd; }
+        .practice-area { background: #fff; padding: 30px; border-radius: 12px; border: 1px dashed #ccc; margin-top: 30px; }
+        .btn-custom { padding: 10px 25px; font-weight: 500; }
+        #message-container { z-index: 1055; width: 350px; }
+    </style>
+<body>
+
+    <header class="main-header">
+        <a href="Main.html" style="text-decoration: none; color: inherit;">
+            <h1>Patrón Factory Method</h1>
+        </a>
+    </header>
+
+    <main class="container">
+        <section class="theory-section">
+            <h2>¿Qué es?</h2>
+            <p>Es un patrón de diseño creacional que define una
+                interfaz para crear objetos en una superclase, pero permite a las subclases
+                alterar el tipo de objetos que se crearán. En lugar de usar new directamente, el
+                código utiliza un método específico para delegar la instanciación a clases hijas,
+                aumentando la flexibilidad y desacoplando el código.</p>
+            
+            <h3>Diagrama de Clases</h3>
+            <img src="../IMG/factory-method-diagram.jpg" alt="Diagrama Factory Method" width="50%" class="diagram-img">
+            <h3>Ejemplo: Fabricación de Autos</h3>
+            <p>Una fábrica define el método crearAuto(). Las subclases
+            (Fábrica Sedán, SUV, Deportivo) deciden qué auto específico entregar.</p>
+        </section>
+
+        <hr>
+
+        <section class="practice-area text-center">
+            <h3>Implementación de Toast y Alert</h3>
+            <p class="text-muted mb-4">Haz clic para generar la alerta y el toast.</p>
+            
+            <div class="d-flex justify-content-center gap-3">
+                <button class="btn btn-primary btn-custom" onclick="createMessage('toast')">
+                    Botón A (Toast)
+                </button>
+                <button class="btn btn-warning btn-custom" onclick="createMessage('alert')">
+                    Botón B (Alert)
+                </button>
+            </div>
+        </section>
+
+        <div id="message-container" class="position-fixed bottom-0 end-0 p-3"></div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../JS/FactoryMethod.js"></script>
+</body>
+</html>

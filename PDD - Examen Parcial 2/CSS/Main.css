@@ -1,0 +1,79 @@
+/*Estilo de Cuerpo*/
+body {
+    font-family: Segoe UI;
+    background-color: #f4f7f6;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.main-header {
+    background-color: #2c3e50;
+    color: white;
+    width: 100%;
+    text-align: center;
+    padding: 20px 0;
+    margin-bottom: 40px;
+}
+
+.grid-patterns {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/*Diseño de la Carta*/
+.card {
+    background: white;
+    text-decoration: none;
+    color: #333;
+    padding: 50px 20px;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/*Efecto de Movimiento*/
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.card-content h2 {
+    font-size: 1.2rem;
+    z-index: 2;
+    position: relative;
+}
+
+/*Borde Superior*/
+.card:nth-child(1) { border-top: 8px solid #3498db; } /*Builder*/
+.card:nth-child(2) { border-top: 8px solid #e74c3c; } /*Abstract Factory*/
+.card:nth-child(3) { border-top: 8px solid #2ecc71; } /*Factory Method*/
+.card:nth-child(4) { border-top: 8px solid #f1c40f; } /*Prototype*/
+.card:nth-child(5) { border-top: 8px solid #9b59b6; } /*References*/
+.card:nth-child(6) { border-top: 8px solid #f88509; } /*Information*/
+
+
+/*Decoraciones de las esquinas*/
+.decoration {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    opacity: 0.15;
+}
+
+.deco-blue { top: -10px; left: -10px; background: #3498db; }
+.deco-orange { bottom: -10px; right: -10px; background: #e67e22; }
+
+.card-content h2 {
+    font-size: 1.5rem;
+    margin: 0;
+}
